@@ -1,65 +1,111 @@
-import Image from "next/image";
+import { ArrowUpRight, LogOut, Megaphone, Package, Tag } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { Wordmark } from "@/components/wordmark";
+import { logout } from "./actions";
+
+type Tool = {
+  name: string;
+  description: string;
+  href: string;
+  icon: LucideIcon;
+};
+
+const tools: Tool[] = [
+  {
+    name: "Marketing OS",
+    description: "Plan campaigns, track progress, and manage influencers.",
+    href: "https://marketing.knc.company/",
+    icon: Megaphone,
+  },
+  {
+    name: "Discount Management",
+    description: "Create, manage, and track promo codes and pricing rules.",
+    href: "https://bda.knc.company/",
+    icon: Tag,
+  },
+  {
+    name: "Chocolate Box Procurement",
+    description: "Manage supplier orders, inventory, and procurement flow.",
+    href: "https://chocobox.knc.company/",
+    icon: Package,
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="flex min-h-screen flex-col">
+      <header className="border-b border-zinc-200">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5">
+          <Wordmark />
+          <form action={logout}>
+            <button
+              type="submit"
+              className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950"
+            >
+              <LogOut className="h-4 w-4" strokeWidth={1.75} />
+              Sign out
+            </button>
+          </form>
+        </div>
+      </header>
+
+      <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-20 sm:py-24">
+        <div className="max-w-2xl">
+          <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-600">
+            <span className="size-1.5 rounded-full bg-[#FACC15]" />
+            KNC Internal
+          </div>
+          <h1 className="mt-5 text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl">
+            Internal tools,
+            <br />
+            all in one place.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-zinc-600">
+            Quick access to KNC&apos;s operating systems for marketing,
+            discounts, and chocolate box procurement.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {tools.map((tool) => (
+            <ToolCard key={tool.name} tool={tool} />
+          ))}
         </div>
       </main>
+
+      <footer className="border-t border-zinc-200 py-8">
+        <div className="mx-auto w-full max-w-6xl px-6 text-sm text-zinc-500">
+          © {new Date().getFullYear()} KNC. Internal use only.
+        </div>
+      </footer>
     </div>
+  );
+}
+
+function ToolCard({ tool }: { tool: Tool }) {
+  const Icon = tool.icon;
+  return (
+    <a
+      href={tool.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group relative flex flex-col rounded-2xl border border-zinc-200 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.12)]"
+    >
+      <div className="flex items-center justify-between">
+        <div className="grid size-11 place-items-center rounded-xl bg-zinc-100 text-zinc-950 transition-colors group-hover:bg-[#FACC15]">
+          <Icon className="h-5 w-5" strokeWidth={1.75} />
+        </div>
+        <ArrowUpRight
+          className="h-5 w-5 text-zinc-400 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-950"
+          strokeWidth={1.75}
+        />
+      </div>
+      <h3 className="mt-6 text-lg font-semibold tracking-tight text-zinc-950">
+        {tool.name}
+      </h3>
+      <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">
+        {tool.description}
+      </p>
+    </a>
   );
 }
